@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div class="form-section">
+            <div class="box">
+                <h1>LOGIN</h1>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" name="username" id="username" required maxlength="20" />
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="password" required maxlength="25" />
+                    </div>
+
+                    <button type="submit" class="btn">Login</button>
+
+                    <div class="links">
+                        Don't have an account? <a href="index.html">Sign up now</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    $(document).ready(function () {
+        $("#loginForm").validate({
+            rules: {
+                username: { required: true },
+                password: { required: true, maxlength: 20 }
+            },
+            messages: {
+                username: "Please enter your username",
+                password: {
+                    required: "Please enter your password",
+                    maxlength: "Password cannot exceed 25 characters"
+                }
+            },
+            errorPlacement: function (error, element) {
+                error.insertAfter(element);
+            },
+            submitHandler: function (form) {
+                let username = $("#username").val();
+                let password = $("#password").val();
+
+               
+                let users = JSON.parse(localStorage.getItem("users")) || [];
+                let user = users.find(u => u.username === username && u.password === password);
+                if (user) {
+                    localStorage.setItem("loggedInUser", username)
+                    window.location.href = "landing_page.html";
+                } else {
+                    alert("Invalid username or password!");
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>

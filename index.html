@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Registration</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div class="form-section">
+            <div class="box">
+                <h1>REGISTER</h1>
+
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <input type="email" name="email"  placeholder="Email" id="email" required />
+                    </div>
+
+                    <div class="field">
+                        <input type="text" name="username"  placeholder="Username" id="username" required minlength="4" maxlength="20" />
+                    </div>
+
+                    <div class="field">
+                        <input type="password" name="password"  placeholder="Password" id="password" required minlength="8" maxlength="25" />
+                    </div>
+
+                    <div class="field">
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required />
+                    </div>
+
+                    <button class="btn" type="submit" name="submit">Register</button>
+
+                    <div class="links">
+                        Already have an account? <a href="login.html">Login now</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    $(document).ready(function () {
+        $("#registerForm").validate({
+            rules: {
+                username: { required: true, minlength: 4, maxlength: 20 },
+                email: { required: true, email: true },
+                password: { required: true, minlength: 8, maxlength: 25 },
+                confirm_password: { required: true, equalTo: "#password" }
+            },
+            messages: {
+                username: {
+                    required: "Please enter your username",
+                    minlength: "At least 4 characters",
+                    maxlength: "Cannot exceed 20 characters"
+                },
+                email: {
+                    required: "Please enter your email address",
+                    email: "Enter a valid email"
+                },
+                password: {
+                    required: "Please provide a password",
+                    minlength: "At least 8 characters",
+                    maxlength: "Cannot exceed 25 characters"
+                },
+                confirm_password: {
+                    required: "Please confirm your password",
+                    equalTo: "Passwords do not match"
+                }
+            },
+            errorPlacement: function (error, element) {
+                error.insertAfter(element);
+            },
+            submitHandler: function (form) {
+                let user = {
+                    username: $("#username").val(),
+                    email: $("#email").val(),
+                    password: $("#password").val(),
+                    phone: $("#phone").val()
+                };
+
+                let users = JSON.parse(localStorage.getItem("users")) || [];
+                users.push(user);
+                localStorage.setItem("users", JSON.stringify(users));
+
+                alert("Registration Successful!");
+                window.location.href = "login.html";
+            }
+        });
+    });
+    </script>
+</body>
+</html>
